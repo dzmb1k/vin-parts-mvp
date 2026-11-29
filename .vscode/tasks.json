@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PartsPilot: Build TypeScript",
+      "type": "process",
+      "command": "node",
+      "args": ["node_modules/typescript/bin/tsc", "-p", "tsconfig.json"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "PartsPilot: VIN Service",
+      "type": "process",
+      "command": "node",
+      "args": ["dist/vin-service/src/index.js"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PORT": "3001" } },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "partspilot-vin",
+        "pattern": { "regexp": "^$", "message": 0 },
+        "background": { "activeOnStart": true, "beginsPattern": "VIN service listening", "endsPattern": "^__STOP_NEVER__$" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "partspilot" }
+    },
+    {
+      "label": "PartsPilot: Catalog Service",
+      "type": "process",
+      "command": "node",
+      "args": ["dist/catalog-service/src/index.js"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PORT": "3002" } },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "partspilot-catalog",
+        "pattern": { "regexp": "^$", "message": 0 },
+        "background": { "activeOnStart": true, "beginsPattern": "Catalog service listening", "endsPattern": "^__STOP_NEVER__$" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "partspilot" }
+    },
+    {
+      "label": "PartsPilot: GraphQL Gateway",
+      "type": "process",
+      "command": "node",
+      "args": ["dist/gateway/src/index.js"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PORT": "3000",
+          "VIN_SERVICE_URL": "http://localhost:3001",
+          "CATALOG_SERVICE_URL": "http://localhost:3002",
+          "MONGODB_URI": "mongodb://localhost:27017",
+          "ALLOW_MEMORY_STORAGE": "true"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "partspilot-gateway",
+        "pattern": { "regexp": "^$", "message": 0 },
+        "background": { "activeOnStart": true, "beginsPattern": "GraphQL API Gateway listening", "endsPattern": "^__STOP_NEVER__$" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "partspilot" }
+    },
+    {
+      "label": "PartsPilot: Run MVP",
+      "dependsOn": [
+        "PartsPilot: Build TypeScript",
+        "PartsPilot: VIN Service",
+        "PartsPilot: Catalog Service",
+        "PartsPilot: GraphQL Gateway"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

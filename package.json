@@ -1,0 +1,15 @@
+{
+  "name": "vin-parts-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start:gateway": "node dist/gateway/src/index.js",
+    "start:vin": "node dist/vin-service/src/index.js",
+    "start:catalog": "node dist/catalog-service/src/index.js"
+  },
+  "dependencies": { "graphql": "^16.10.0", "mongodb": "^6.12.0" },
+  "devDependencies": { "@types/node": "^22.10.0", "typescript": "^5.7.2" }
+}

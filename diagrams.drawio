@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="arch" name="UML Architecture"><mxGraphModel dx="1200" dy="680" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="680"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+    <mxCell id="ui" value="Web UI&#xa;View" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#27677d;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="40" y="260" width="150" height="70" as="geometry"/></mxCell>
+    <mxCell id="gw" value="API Gateway&#xa;GraphQL Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#11708b;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="270" y="260" width="190" height="70" as="geometry"/></mxCell>
+    <mxCell id="vin" value="VIN Adapter&#xa;Demo Resolver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#35818e;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="570" y="370" width="180" height="70" as="geometry"/></mxCell>
+    <mxCell id="catalog" value="Catalog Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#35818e;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="570" y="170" width="180" height="70" as="geometry"/></mxCell>
+    <mxCell id="mongo" value="Search History&#xa;MongoDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#52798a;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="870" y="370" width="190" height="70" as="geometry"/></mxCell>
+    <mxCell id="e1" value="HTTPS/JSON" style="endArrow=block;html=1;" edge="1" parent="1" source="ui" target="gw"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" value="VIN lookup" style="endArrow=block;html=1;" edge="1" parent="1" source="gw" target="vin"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" value="compatible parts" style="endArrow=block;html=1;" edge="1" parent="1" source="gw" target="catalog"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" value="save search" style="endArrow=block;html=1;" edge="1" parent="1" source="gw" target="mongo"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root></mxGraphModel></diagram>
+  <diagram id="dfd" name="DFD Level 1"><mxGraphModel dx="1200" dy="680" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="680"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+    <mxCell id="buyer" value="Покупатель" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="270" width="150" height="60" as="geometry"/></mxCell>
+    <mxCell id="valid" value="1. Проверка VIN" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="260" y="270" width="180" height="60" as="geometry"/></mxCell>
+    <mxCell id="decode" value="2. Определение автомобиля" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="520" y="170" width="210" height="70" as="geometry"/></mxCell>
+    <mxCell id="search" value="3. Поиск применяемости" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="520" y="360" width="210" height="70" as="geometry"/></mxCell>
+    <mxCell id="db" value="D1 Каталог деталей" style="shape=cylinder;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="850" y="360" width="190" height="70" as="geometry"/></mxCell>
+    <mxCell id="out" value="Результат: автомобиль + детали" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="850" y="170" width="220" height="70" as="geometry"/></mxCell>
+    <mxCell id="f1" value="VIN" style="endArrow=block;html=1;" edge="1" parent="1" source="buyer" target="valid"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f2" value="VIN" style="endArrow=block;html=1;" edge="1" parent="1" source="valid" target="decode"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f3" value="vehicleId" style="endArrow=block;html=1;" edge="1" parent="1" source="decode" target="search"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f4" value="fitments" style="endArrow=block;html=1;" edge="1" parent="1" source="db" target="search"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f5" value="vehicles + parts" style="endArrow=block;html=1;" edge="1" parent="1" source="search" target="out"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root></mxGraphModel></diagram>
+  <diagram id="er" name="ER Model"><mxGraphModel dx="1200" dy="680" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="680"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+    <mxCell id="vehicle" value="Vehicle&#xa;PK vehicleId&#xa;make, model, year" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="50" y="220" width="200" height="100" as="geometry"/></mxCell>
+    <mxCell id="fitment" value="Fitment&#xa;PK fitmentId&#xa;FK vehicleId&#xa;FK partId" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="400" y="220" width="210" height="110" as="geometry"/></mxCell>
+    <mxCell id="part" value="Part&#xa;PK partId&#xa;name, brand, price" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="780" y="220" width="200" height="100" as="geometry"/></mxCell>
+    <mxCell id="history" value="SearchHistory&#xa;PK searchId&#xa;vin, vehicleId, createdAt" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="400" y="440" width="210" height="100" as="geometry"/></mxCell>
+    <mxCell id="r1" value="1:N" style="endArrow=block;html=1;" edge="1" parent="1" source="vehicle" target="fitment"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="r2" value="N:1" style="endArrow=block;html=1;" edge="1" parent="1" source="fitment" target="part"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="r3" value="1:N" style="endArrow=block;html=1;" edge="1" parent="1" source="vehicle" target="history"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root></mxGraphModel></diagram>
+</mxfile>

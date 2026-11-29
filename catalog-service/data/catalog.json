@@ -1,0 +1,6 @@
+[
+  {"id":"p-101","name":"Фильтр масляный","brand":"MANN-FILTER","price":890,"stock":12,"fitment":"Golf IV, 1.6 бензин, 1998–2004 (демо)","fitmentVehicleId":"vehicle-golf-iv-16-2000"},
+  {"id":"p-204","name":"Фильтр воздушный","brand":"Bosch","price":1240,"stock":7,"fitment":"Golf IV, 1.6 бензин, 1998–2004 (демо)","fitmentVehicleId":"vehicle-golf-iv-16-2000"},
+  {"id":"p-305","name":"Тормозные колодки передние","brand":"TRW","price":3490,"stock":4,"fitment":"Golf IV, передняя ось (демо)","fitmentVehicleId":"vehicle-golf-iv-16-2000"},
+  {"id":"p-406","name":"Свеча зажигания","brand":"NGK","price":620,"stock":0,"fitment":"Golf IV, 1.6 бензин (демо)","fitmentVehicleId":"vehicle-golf-iv-16-2000"}
+]

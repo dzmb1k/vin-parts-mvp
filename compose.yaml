@@ -1,0 +1,52 @@
+services:
+  gateway:
+    build: .
+    command: ["pnpm", "run", "start:gateway"]
+    ports: ["3000:3000"]
+    environment:
+      PORT: 3000
+      VIN_SERVICE_URL: http://vin-service:3001
+      CATALOG_SERVICE_URL: http://catalog-service:3002
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: vin_parts
+    depends_on:
+      mongo: { condition: service_healthy }
+      vin-service: { condition: service_healthy }
+      catalog-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  vin-service:
+    build: .
+    command: ["pnpm", "run", "start:vin"]
+    environment: { PORT: 3001 }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  catalog-service:
+    build: .
+    command: ["pnpm", "run", "start:catalog"]
+    environment: { PORT: 3002 }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3002/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  mongo_data:
